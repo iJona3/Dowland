@@ -1,0 +1,15 @@
+[build]
+  functions = "netlify/functions"
+  command = "npm install"
+
+[[redirects]]
+  # Redirect API calls to the serverless function
+  from = "/api/info"
+  to = "/.netlify/functions/server/info"
+  status = 200
+
+[[redirects]]
+  # SPA fallback or static
+  from = "/*"
+  to = "/index.html"
+  status = 200

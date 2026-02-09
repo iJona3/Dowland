@@ -1,0 +1,27 @@
+{
+  "name": "dowland",
+  "version": "1.0.0",
+  "description": "Esta es una versión **completamente estática** de MediaDownloader.\r ¡No requiere backend, PHP, ni servidores complejos!",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iJona3/Dowland.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/iJona3/Dowland/issues"
+  },
+  "homepage": "https://github.com/iJona3/Dowland#readme",
+  "dependencies": {
+    "@distube/ytdl-core": "^4.16.12",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "serverless-http": "^4.0.0"
+  }
+}

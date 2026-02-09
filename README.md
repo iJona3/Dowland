@@ -1,28 +1,48 @@
-# MediaDownloader - Static Web App
+# MediaDownloader - Full Stack (Netlify Functions)
 
-Esta es una versión **completamente estática** de MediaDownloader.
-¡No requiere backend, PHP, ni servidores complejos!
+Esta versión contiene **TU PROPIO BACKEND** utilizando **Netlify Functions**.
+Ya no depende de APIs públicas de terceros. El código que procesa el video es tuyo y vive en `netlify/functions/server.js`.
 
-Está lista para subirse a **Netlify**, **Vercel** o **GitHub Pages**.
+## 🛠️ Requisitos
 
-## 🚀 Cómo subir a Netlify
+Para que esto funcione, necesitas que Netlify instale las dependencias (`npm install`) y construya la función.
 
-1.  Regístrate o inicia sesión en [Netlify](https://www.netlify.com/).
-2.  Ve a tu panel de control ("Team Overview").
-3.  Arrastra la carpeta **`Dowland`** (completa) al cuadro que dice **"Drag and drop your site output folder here"**.
-4.  ¡Listo! En unos segundos tendrás un enlace público (ej. `https://mi-downloader-genial.netlify.app`).
+## 🚀 Cómo subir a Netlify (Método Correcto)
 
-## ⚙️ Cómo funciona
+El método de "arrastrar carpeta" **NO FUNCIONA** para esta versión porque tiene un backend (Node.js) que necesita instalarse.
 
-Esta aplicación utiliza **APIs públicas** (como la increíble [Cobalt API](https://cobalt.tools)) para procesar las descargas.
-El navegador (JavaScript) envía la URL a estas APIs y recibe un enlace directo de descarga.
+Debes usar **Netlify CLI** o **GitHub**:
 
-### Características
-*   ✅ **Sin Backend**: Solo HTML, CSS y JS.
-*   ✅ **Multi-sitio**: YouTube, SoundCloud, TikTok, Twitter/X, Instagram, etc.
-*   ✅ **Formatos**: Puedes elegir entre Video (hasta 1080p) o solo Audio (MP3).
-*   ✅ **Diseño Moderno**: Interfaz oscura, limpia y rápida.
+### Opción A: Usando GitHub (Recomendada)
+1.  Sube esta carpeta a un repositorio de GitHub.
+2.  En Netlify, crea un "New site from Git".
+3.  Selecciona tu repositorio.
+4.  Netlify detectará automáticamente el archivo `netlify.toml` y configurará todo.
+5.  ¡Dale a Deploy!
 
-## ⚠️ Nota sobre confiabilidad
+### Opción B: Usando Netlify CLI (Desde tu PC)
+Si tienes Node.js instalado, puedes desplegar desde tu terminal:
 
-Dado que usa APIs públicas gratuitas, a veces los servidores pueden estar saturados. El script está programado para intentar con varios servidores automáticamente. Si falla, intenta de nuevo en unos minutos.
+1.  Instala la herramienta de Netlify:
+    ```bash
+    npm install -g netlify-cli
+    ```
+2.  Inicia sesión:
+    ```bash
+    netlify login
+    ```
+3.  Despliega:
+    ```bash
+    netlify deploy --prod
+    ```
+    (Sigue las instrucciones, usa `.` como directorio de publicación).
+
+## ⚙️ Cómo funciona internamente
+
+1.  El frontend (`script.js`) llama a `/api/info?url=...`
+2.  `netlify.toml` redirige esa llamada a tu función interna `netlify/functions/server.js`.
+3.  La función usa la librería `@distube/ytdl-core` para descifrar la firma de YouTube y obtener el enlace directo.
+4.  El enlace se devuelve al frontend para que el usuario descargue.
+
+## Nota sobre YouTube
+YouTube actualiza su código frecuentemente para romper descargadores. Si deja de funcionar, necesitarás actualizar la librería `@distube/ytdl-core` en `package.json` y volver a desplegar.
