@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaDownloader | Descarga Videos y Música</title>
+    <meta name="description"
+        content="Descarga tus videos y música favorita de YouTube, SoundCloud y más con solo un enlace.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <main class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="bi bi-cloud-arrow-down-fill"></i>
+                <span>MediaDownloader</span>
+            </div>
+            <p class="subtitle">Descarga videos, música y playlists en alta calidad de forma gratuita.</p>
+        </header>
+
+        <section class="downloader-card">
+            <form id="downloadForm" class="input-group">
+                <div class="input-wrapper">
+                    <i class="bi bi-link-45deg input-icon"></i>
+                    <input type="url" id="urlInput" placeholder="Pegar enlace de YouTube, SoundCloud, TikTok..."
+                        required autocomplete="off">
+                </div>
+
+                <div class="options-wrapper">
+                    <div class="option-toggle">
+                        <input type="radio" name="format" id="fmtVideo" value="video" checked>
+                        <label for="fmtVideo"><i class="bi bi-camera-video"></i> Video</label>
+
+                        <input type="radio" name="format" id="fmtAudio" value="audio">
+                        <label for="fmtAudio"><i class="bi bi-music-note-beamed"></i> Audio</label>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn">
+                    <span class="btn-text">Procesar & Descargar</span>
+                    <i class="bi bi-box-arrow-down btn-icon"></i>
+                    <div class="loader" id="btnLoader"></div>
+                </button>
+            </form>
+
+            <div id="statusMessage" class="status-message hidden">
+                <p id="msgText"></p>
+                <div id="downloadContainer" class="hidden" style="margin-top: 1rem;">
+                    <a href="#" id="finalDownloadBtn" class="dl-btn-pulse" target="_blank">
+                        <i class="bi bi-download"></i> Descargar Archivo
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hidden section for technical details if needed -->
+        <section id="resultsSection" class="results-section hidden">
+            <!-- Simplified for direct API download -->
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2024 MediaDownloader. Hecho con <i class="bi bi-heart-fill"></i> y código.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
